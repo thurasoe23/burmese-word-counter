@@ -88,7 +88,7 @@
     "name": "How does it work? Is my text private?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Words come from your browser's built-in Burmese dictionary (ICU). Syllables are split with rules based on Ye Kyaw Thu's sylbreak. Everything runs in your browser, and your text is never uploaded."
+     "text": "Words are found with ICU's Burmese dictionary, built into this page, so every browser gives the same count. Syllables are split with rules based on Ye Kyaw Thu's sylbreak. Everything runs in your browser, and your text is never uploaded."
     }
    },
    {
@@ -323,10 +323,7 @@ footer p { margin: 0; }
     <button type="button" id="undoBtn" data-i18n="undo">Undo</button>
   </div>
   <div class="banner warn" id="noSeg" hidden>
-    <p data-i18n="noSeg">This browser can't split Burmese into words. Try Chrome, Edge or Safari. Syllable counts still work.</p>
-  </div>
-  <div class="banner warn" id="weakSeg" hidden>
-    <p data-i18n="weakSeg">This browser seems to be missing its Burmese dictionary, so word counts may be too low. Try Chrome, Edge or Safari.</p>
+    <p data-i18n="noSeg">Words can't be counted: this browser is too old, or the page didn't load fully. Reload the page or update the browser. Syllable counts still work.</p>
   </div>
 
   <section class="stats" aria-live="polite">
@@ -382,7 +379,7 @@ footer p { margin: 0; }
     </details>
     <details>
       <summary data-i18n="q4">How does it work? Is my text private?</summary>
-      <p data-i18n="a4">Words come from your browser's built-in Burmese dictionary (ICU). Syllables are split with rules based on Ye Kyaw Thu's sylbreak. Everything runs in your browser, and your text is never uploaded.</p>
+      <p data-i18n="a4">Words are found with ICU's Burmese dictionary, built into this page, so every browser gives the same count. Syllables are split with rules based on Ye Kyaw Thu's sylbreak. Everything runs in your browser, and your text is never uploaded.</p>
     </details>
     <details>
       <summary data-i18n="q5">Is it free?</summary>
@@ -401,12 +398,13 @@ footer p { margin: 0; }
     <ul class="lic">
       <li><span data-i18n="lic1">Syllable rules adapted from</span> <a href="https://github.com/ye-kyaw-thu/sylbreak" target="_blank" rel="noopener">sylbreak</a> <span lang="en">by Ye Kyaw Thu, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Changed: the breaking pattern was rewritten in JavaScript.</span></li>
       <li><span data-i18n="lic2">Zawgyi conversion by</span> <a href="https://github.com/Rabbit-Converter/Rabbit" target="_blank" rel="noopener">Rabbit</a> <span lang="en">(rabbit-node 1.0.4, unmodified). Copyright © 2015 Rabbit-Converter. <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a>. Provided as is, without warranty.</span></li>
-      <li><span data-i18n="lic3">Word splitting uses your browser's built-in ICU library. Fonts from Google Fonts (SIL Open Font License).</span></li>
+      <li><span data-i18n="lic3">Word splitting uses the rules and Burmese dictionary of ICU (© Unicode, Inc.; word list © 2013 LeRoy Benjamin Sharon). Fonts from Google Fonts (SIL Open Font License).</span></li>
     </ul>
     <p data-i18n="disclaimer">Counts are estimates. Check important numbers, such as for invoices, by hand.</p>
   </footer>
 </div>
 
+<script src="burmese-words.js"></script>
 <script>
 const I18N = {
   en: {
@@ -417,8 +415,7 @@ const I18N = {
     zgWarn: "This text looks like Zawgyi, an older encoding. Counts will be wrong until it's in Unicode.",
     convert: "Convert to Unicode", zgDone: "Converted from Zawgyi to Unicode.", undo: "Undo",
     convertFail: "The converter didn't load. Convert the text with a Zawgyi converter, then paste it here.",
-    noSeg: "This browser can't split Burmese into words. Try Chrome, Edge or Safari. Syllable counts still work.",
-    weakSeg: "This browser seems to be missing its Burmese dictionary, so word counts may be too low. Try Chrome, Edge or Safari.",
+    noSeg: "Words can't be counted: this browser is too old, or the page didn't load fully. Reload the page or update the browser. Syllable counts still work.",
     words: "Words", syllables: "Syllables", sentences: "Sentences", chars: "Characters",
     sylHint: "Most stable count", sentHint: "Ending in ။ ? or !", charHint: "Excluding spaces",
     naive: n => `A normal counter would say <b>${n}</b>`,
@@ -435,10 +432,10 @@ const I18N = {
     q3: "What is Zawgyi?",
     a3: "Zawgyi is an older font encoding. It looks like Burmese but stores letters in a different order, so tools can't read it correctly. This page detects Zawgyi and can convert it to standard Unicode.",
     q4: "How does it work? Is my text private?",
-    a4: "Words come from your browser's built-in Burmese dictionary (ICU). Syllables are split with rules based on Ye Kyaw Thu's sylbreak. Everything runs in your browser, and your text is never uploaded.",
+    a4: "Words are found with ICU's Burmese dictionary, built into this page, so every browser gives the same count. Syllables are split with rules based on Ye Kyaw Thu's sylbreak. Everything runs in your browser, and your text is never uploaded.",
     q5: "Is it free?", a5: "Yes. It's free, needs no sign-up, and works on phones and computers.",
     licTitle: "Credits and licenses", lic1: "Syllable rules adapted from", lic2: "Zawgyi conversion by",
-    lic3: "Word splitting uses your browser's built-in ICU library. Fonts from Google Fonts (SIL Open Font License).",
+    lic3: "Word splitting uses the rules and Burmese dictionary of ICU (© Unicode, Inc.; word list © 2013 LeRoy Benjamin Sharon). Fonts from Google Fonts (SIL Open Font License).",
     disclaimer: "Counts are estimates. Check important numbers, such as for invoices, by hand."
   },
   my: {
@@ -449,8 +446,7 @@ const I18N = {
     zgWarn: "ဤစာသားသည် ဇော်ဂျီ ဖြစ်ပုံရပါသည်။ ယူနီကုဒ်သို့ မပြောင်းမချင်း အရေအတွက် မှားနေပါမည်။",
     convert: "ယူနီကုဒ်သို့ ပြောင်းမည်", zgDone: "ဇော်ဂျီမှ ယူနီကုဒ်သို့ ပြောင်းပြီးပါပြီ။", undo: "မူလအတိုင်း ပြန်ထားမည်",
     convertFail: "ပြောင်းလဲစနစ် မတက်လာပါ။ ဇော်ဂျီ ပြောင်းလဲစနစ် တစ်ခုဖြင့် ပြောင်းပြီးမှ ဤနေရာတွင် ကူးထည့်ပါ။",
-    noSeg: "ဤဘရောက်ဇာသည် မြန်မာ စကားလုံးများကို မခွဲနိုင်ပါ။ Chrome၊ Edge သို့မဟုတ် Safari ဖြင့် စမ်းကြည့်ပါ။ ဝဏ္ဏ အရေအတွက်ကမူ မှန်ကန်ပါသည်။",
-    weakSeg: "ဤဘရောက်ဇာတွင် မြန်မာ အဘိဓာန် မပါပုံရသဖြင့် စကားလုံး အရေအတွက် နည်းနေနိုင်ပါသည်။ Chrome၊ Edge သို့မဟုတ် Safari ဖြင့် စမ်းကြည့်ပါ။",
+    noSeg: "စကားလုံး ရေတွက်၍ မရပါ။ ဘရောက်ဇာ ဗားရှင်း ဟောင်းနေခြင်း သို့မဟုတ် စာမျက်နှာ အပြည့်အစုံ မတက်ခြင်း ဖြစ်နိုင်ပါသည်။ စာမျက်နှာကို ပြန်ဖွင့်ပါ သို့မဟုတ် ဘရောက်ဇာကို အပ်ဒိတ်လုပ်ပါ။ ဝဏ္ဏ အရေအတွက်ကမူ မှန်ကန်ပါသည်။",
     words: "စကားလုံး", syllables: "ဝဏ္ဏ", sentences: "ဝါကျ", chars: "အက္ခရာ",
     sylHint: "အတည်ငြိမ်ဆုံး အရေအတွက်", sentHint: "။ ? ! ဖြင့် ဆုံးသော", charHint: "နေရာလွတ် မပါ",
     naive: n => `သာမန် ရေတွက်စနစ်ဖြင့်ဆိုလျှင် <b>${n}</b>`,
@@ -467,10 +463,10 @@ const I18N = {
     q3: "ဇော်ဂျီ ဆိုသည်မှာ အဘယ်နည်း။",
     a3: "ဇော်ဂျီသည် ဖောင့်စနစ်ဟောင်း တစ်ခု ဖြစ်ပါသည်။ မြန်မာစာနှင့် တူသော်လည်း စာလုံးများကို အစီအစဉ် ကွဲပြားစွာ သိမ်းဆည်းသဖြင့် ကိရိယာများက မှန်ကန်စွာ မဖတ်နိုင်ပါ။ ဤစာမျက်နှာက ဇော်ဂျီကို ရှာဖွေပြီး ယူနီကုဒ်သို့ ပြောင်းပေးနိုင်ပါသည်။",
     q4: "မည်သို့ အလုပ်လုပ်သနည်း။ ကျွန်ုပ်၏ စာသား လုံခြုံပါသလား။",
-    a4: "စကားလုံးများကို ဘရောက်ဇာ၏ မြန်မာ အဘိဓာန် (ICU) ဖြင့် ခွဲပါသည်။ ဝဏ္ဏများကို ရဲကျော်သူ၏ sylbreak အပေါ် အခြေခံသော စည်းမျဉ်းများဖြင့် ခွဲပါသည်။ အားလုံးကို သင့်ဘရောက်ဇာထဲတွင်သာ လုပ်ဆောင်ပြီး သင့်စာသားကို မည်သည့်နေရာသို့မျှ မပို့ပါ။",
+    a4: "စကားလုံးများကို ဤစာမျက်နှာတွင် ပါဝင်သော ICU မြန်မာ အဘိဓာန်ဖြင့် ခွဲသဖြင့် မည်သည့်ဘရောက်ဇာတွင်မဆို အရေအတွက် တူညီပါသည်။ ဝဏ္ဏများကို ရဲကျော်သူ၏ sylbreak အပေါ် အခြေခံသော စည်းမျဉ်းများဖြင့် ခွဲပါသည်။ အားလုံးကို သင့်ဘရောက်ဇာထဲတွင်သာ လုပ်ဆောင်ပြီး သင့်စာသားကို မည်သည့်နေရာသို့မျှ မပို့ပါ။",
     q5: "အခမဲ့ ဖြစ်ပါသလား။", a5: "ဟုတ်ကဲ့။ အခမဲ့ဖြစ်ပြီး အကောင့်ဖွင့်ရန် မလိုပါ။ ဖုန်းနှင့် ကွန်ပျူတာ နှစ်မျိုးလုံးတွင် သုံးနိုင်ပါသည်။",
     licTitle: "ကျေးဇူးတင်လွှာနှင့် လိုင်စင်များ", lic1: "ဝဏ္ဏ ခွဲစည်းမျဉ်းကို အောက်ပါမှ ယူထားသည် -", lic2: "ဇော်ဂျီ ပြောင်းလဲခြင်း -",
-    lic3: "စကားလုံး ခွဲခြင်းကို ဘရောက်ဇာ၏ ICU ဖြင့် လုပ်ဆောင်သည်။ ဖောင့်များမှာ Google Fonts (SIL Open Font License) မှ ဖြစ်သည်။",
+    lic3: "စကားလုံး ခွဲခြင်းကို ICU ၏ စည်းမျဉ်းနှင့် မြန်မာ အဘိဓာန် (© Unicode, Inc.၊ စကားလုံးစာရင်း © 2013 LeRoy Benjamin Sharon) ဖြင့် လုပ်ဆောင်သည်။ ဖောင့်များမှာ Google Fonts (SIL Open Font License) မှ ဖြစ်သည်။",
     disclaimer: "အရေအတွက်များသည် ခန့်မှန်းချက်များ ဖြစ်ပါသည်။ ငွေတောင်းခံလွှာကဲ့သို့ အရေးကြီးသော ကိန်းဂဏန်းများကို ကိုယ်တိုင် ပြန်စစ်ပါ။"
   }
 };
@@ -515,11 +511,8 @@ try {
 } catch (e) {}
 
 // ---------- segmentation ----------
-let wordSeg = null, graphSeg = null;
-try {
-  wordSeg = new Intl.Segmenter("my", { granularity: "word" });
-  graphSeg = new Intl.Segmenter("my", { granularity: "grapheme" });
-} catch (e) { wordSeg = null; }
+let graphSeg = null;
+try { graphSeg = new Intl.Segmenter("my", { granularity: "grapheme" }); } catch (e) {}
 
 // Syllable breaking after Ye Kyaw Thu's sylbreak: break before a consonant that is not
 // stacked (after ္) and not killed (before ် or ္), and before independent vowels,
@@ -539,14 +532,11 @@ function syllables(text) {
   }
   return out;
 }
-function words(text) {
-  if (!wordSeg) return null;
-  const out = [];
-  for (const s of wordSeg.segment(text)) if (s.isWordLike) out.push(s.segment);
-  return out;
-}
+// burmese-words.js: the same split in every browser.
+const words = text => window.burmeseWords ? window.burmeseWords(text) : null;
 function charCount(text) {
-  const s = text.replace(/\s/g, "");
+  // A stacked letter (က္က) belongs to the one above it; not every browser knows that yet.
+  const s = text.replace(/\s/g, "").replace(/(?<=[က-ဪဿၐ-ၕၚ-ၝၡၥၦၮ-ၰၵ-ႁႎ]\p{M}*)္\p{M}*[က-ဪဿၐ-ၕၚ-ၝၡၥၦၮ-ၰၵ-ႁႎ]/gu, "");
   if (graphSeg) { let n = 0; for (const _ of graphSeg.segment(s)) n++; return n; }
   return [...s].length;
 }
@@ -594,13 +584,7 @@ function render() {
   $("naive").innerHTML = text.trim() ? t("naive")(fmt(naive)) : "";
   $("sampleTag").hidden = text !== SAMPLE;
 
-  $("noSeg").hidden = !!wordSeg;
-  // A working Burmese dictionary rarely returns a "word" longer than ~8 syllables.
-  let weak = false;
-  if (w && s.length >= 12) {
-    for (const x of w) { if (MY_LETTER.test(x) && syllables(x).length > 10) { weak = true; break; } }
-  }
-  $("weakSeg").hidden = !weak;
+  $("noSeg").hidden = !!w;
 
   const zg = !beforeConvert && looksZawgyi(text);
   $("zgWarn").hidden = !zg;
